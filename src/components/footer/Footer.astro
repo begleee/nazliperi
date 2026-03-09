@@ -1,0 +1,58 @@
+---
+import { useTranslations } from "@/i18n/utils";
+const currentLang = Astro.currentLocale || 'tm';
+const t = useTranslations(currentLang as "tm" | "ru" | "en");
+
+type FooterTranslations = {
+  links: string;
+  contact_title: string;
+  desc: string;
+  sub_desc: string;
+  motto: string;
+};
+
+type NavTranslations = {
+  about: string;
+  services: string;
+  projects: string;
+  contacts: string;
+}
+
+const nav = t('nav') as NavTranslations;
+const footer = t('footer') as FooterTranslations;
+---
+
+<footer class="bg-gray-900 text-gray-300 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+      <div class="space-y-4">
+        <img width="75" src="/logo.png" alt="Nazliperi logo" class="brightness-0 invert opacity-80" />
+        <p class="text-sm text-gray-400 max-w-xs italic">
+          "{footer['motto']}."
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-white font-bold text-lg mb-6">{footer['links']}</h3>
+        <div class="flex flex-col space-y-3">
+          <a href="#about" class="hover:text-[#029400] transition-colors w-fit">{nav['about']}</a>
+          <a href="#services" class="hover:text-[#029400] transition-colors w-fit">{nav['services']}</a>
+          <a href="#projects" class="hover:text-[#029400] transition-colors w-fit">{nav['projects']}</a>
+          <a href="#contacts" class="hover:text-[#029400] transition-colors w-fit">{nav['contacts']}</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-white font-bold text-lg mb-6">{footer['contact_title']}</h3>
+        <p class="text-gray-400 leading-relaxed">
+          {footer['desc']}<br />
+          {footer['sub_desc']}
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+      <p>&copy; {new Date().getFullYear()} Nazli Peri. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

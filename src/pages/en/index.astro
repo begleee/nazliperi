@@ -1,0 +1,130 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Section from '@/components/main/Section.astro';
+import About from '@/components/main/About.astro';
+import Services from '@/components/main/Services.astro';
+import Projects from '@/components/main/Projects.astro';
+import Partners from '@/components/main/Parnters.astro';
+import Contact from '@/components/main/Contact.astro';
+
+const sectionData = {
+  title: {
+    one: "Your trusted partner for comprehensive IT services,",
+    two: "network infrastructure, and digital transformation"
+  },
+  call2Action: "Explore Our Services"
+};
+
+const aboutData = {
+  title: "About NazliPeri",
+  description1: "Founded in 2016, we are a young but experienced IT team dedicated to delivering comprehensive technology solutions. Our approach emphasizes direct client relationships and end-to-end service delivery.",
+  description2: "We combine technical expertise with a deep understanding of business needs to provide reliable, scalable, and innovative IT solutions that drive your success.",
+  stats: {
+      established: {
+        title: "Established",
+        value: "2016"
+      },
+      projects_delivered: {
+        title: "Projects Delivered",
+        value: "100+",
+      },
+      support: {
+        title: "Support Available",
+        value: "24/7",
+      },
+      grade: {
+        title: "Grade Solutions",
+        value: "Enterprise",
+      }
+  }
+};
+
+const servicesData = {
+  title: "Our Services",
+  sub_title: "Comprehensive IT solutions tailored to meet your business requirements",
+  cards: {
+    info_security: {
+      title: "Information Security",
+      sub: "Comprehensive security solutions to protect your digital assets"
+    },
+    netwEq: {
+      title: "Network Equipment",
+      sub: "Enterprise-grade networking infrastructure and solutions"
+    },
+    servMtnc: {
+      title: "Server Maintenance",
+      sub: "Professional server management and support services"
+    },
+    outsourcing: {
+      title: "IT Outsourcing",
+      sub: "Complete IT support and managed services"
+    },
+    cloud: {
+      title: "Cloud Services",
+      sub: "Modern cloud infrastructure and migration solutions"
+    },
+    soft_dev: {
+      title: "Software Development",
+      sub: "Custom software solutions tailored to your needs"
+    }
+  }
+};
+
+const projectsData = {
+  title: "Major Projects",
+  sub_title: "Delivering mission-critical infrastructure and advanced network implementations for Turkmenistan's most prestigious facilities.",
+  olimp: {
+    title: "Olympic Complexes",
+    description: "Large-scale network infrastructure for major sports facilities. Includes high-capacity fiber optics and redundant power systems."
+  },
+  airport: {
+    title: "Ashgabat International Airport",
+    description: "Telephony and communication networks, termination of internal cable wiring, and mission-critical server room setup."
+  },
+  congress: {
+    title: "Turkmenbashi Congress Center",
+    description: "Telephony and communication networks, installation of high-speed internal wiring for international delegates."
+  },
+  stadium: {
+    title: "Ashgabat Stadium",
+    description: "Telephony and communication networks, design and installation of internal wiring and public Wi-Fi infrastructure."
+  },
+  nissa: {
+    title: "Nissa Hotel in Ashgabat",
+    description: "Design of low-current networks, telephony and communication networks, and full digital infrastructure for guest services."
+  }
+};
+
+const partnersData = {
+  title: "Our Partners",
+  sub_title: "Working with industry-leading technology providers",
+};
+
+const contactData = {
+  motto: "Your satisfaction is our motivation.",
+  title: "Contact us",
+  info: {
+    address: {
+      title: "Address",
+      value: "Ashgabat, Atamurat Niyazov Avenue, Building 174"
+    },
+    phone_number: "Phone Number",
+    fax:"Fax",
+    webpage: "Web-page"
+  }
+}
+---
+
+<Layout>
+  <Section title={sectionData.title} call2Action={sectionData.call2Action}/>
+  <About 
+    title={aboutData.title}
+    description1={aboutData.description1}
+    description2={aboutData.description2}
+    stats={aboutData.stats}
+  />
+  <Services title={servicesData.title} sub_title={servicesData.sub_title} cards={servicesData.cards} />
+  <Projects projects_data={projectsData}/>
+  <Partners partners_data={partnersData}/>
+  <Contact motto={contactData.motto} title={contactData.title} info={contactData.info}/>
+</Layout>

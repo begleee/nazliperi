@@ -1,0 +1,115 @@
+---
+import LanguagePicker from "./LanguagePicker.astro";
+import Menu from '@tabler/icons/outline/menu-2.svg';
+import X from '@tabler/icons/outline/x.svg';
+
+import { useTranslations } from "@/i18n/utils";
+const currentLang = Astro.currentLocale || 'tm';
+const t = useTranslations(currentLang as "tm" | "ru" | "en");
+
+type navItesTranslation = { label: string, slug: string};
+
+const navTranslations = t('nav') as Record<string, string>;
+const navItems = [
+  { label: navTranslations['main'], slug: '' },
+  { label: navTranslations['about'], slug: 'about' },
+  { label: navTranslations['services'], slug: 'services' },
+  { label: navTranslations['projects'], slug: 'projects' },
+  { label: navTranslations['contacts'], slug: 'contacts' },
+];
+---
+
+<header class="fixed top-0 left-0 w-full h-20 bg-[#ffffff59] backdrop-blur-xs border-b border-gray-200 z-100 flex items-center">
+  <div class="max-w-7xl mx-auto px-4 w-full flex justify-between items-center">
+    <a href="/" class="relative z-120">
+      <img width="65" src="/logo.png" alt="Logo" class="md:w-[75px]" />
+    </a>
+
+    <div class="hidden md:flex items-center gap-8">
+      <ul class="flex items-center gap-8">
+        {navItems.map((item) => (
+          <li>
+            <a href={`#${item.slug}`} class="text-gray-700 hover:text-[#029400] font-medium transition-colors">
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="h-6 w-px bg-gray-300"></div>
+      <LanguagePicker />
+    </div>
+
+    <button id="menu-toggle" class="md:hidden relative z-120 p-2 text-gray-900" aria-label="Toggle Menu">
+      <div id="menu-icon-open"><Menu class="w-8 h-8" /></div>
+      <div id="menu-icon-close" class="hidden"><X class="w-8 h-8" /></div>
+    </button>
+  </div>
+</header>
+
+<div id="mobile-menu" class="fixed inset-0 bg-white z-110 translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col">
+  <div class="flex flex-col h-full pt-28 px-8 pb-10 overflow-y-auto">
+    <ul class="flex flex-col gap-8">
+      {navItems.map((item) => (
+        <li>
+          <a href={`#${item.slug}`} class="mobile-nav-link text-3xl font-bold text-gray-900 active:text-[#029400] block">
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <LanguagePicker />
+  </div>
+</div>
+
+<style is:global>
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+
+  body.menu-open {
+    overflow: hidden !important;
+    touch-action: none;
+  }
+</style>
+
+<script>
+  function setupNavigation() {
+    const toggleBtn = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+    const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+    if (!toggleBtn || !mobileMenu) return;
+
+    function toggleMenu() {
+      const isOpen = mobileMenu?.classList.contains('translate-x-0');
+      
+      if (isOpen) {
+        mobileMenu?.classList.replace('translate-x-0', 'translate-x-full');
+        document.body.classList.remove('menu-open');
+        openIcon?.classList.remove('hidden');
+        closeIcon?.classList.add('hidden');
+      } else {
+        mobileMenu?.classList.replace('translate-x-full', 'translate-x-0');
+        document.body.classList.add('menu-open');
+        openIcon?.classList.add('hidden');
+        closeIcon?.classList.remove('hidden');
+      }
+    }
+
+    toggleBtn.addEventListener('click', toggleMenu);
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileMenu.classList.contains('translate-x-0')) toggleMenu();
+      });
+    });
+  }
+
+  setupNavigation();
+  document.addEventListener('astro:after-swap', setupNavigation);
+</script>

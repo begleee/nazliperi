@@ -1,0 +1,39 @@
+---
+const { title, description1, description2, stats } = Astro.props;
+---
+
+<section id="about" class=" py-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-4xl font-bold text-gray-900 mb-6">{title}</h2>
+        <p class="text-lg text-gray-600 mb-4 leading-relaxed">
+          {description1}
+        </p>
+        <p class="text-lg text-gray-600 leading-relaxed">
+          {description2}
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-6">
+        <div class="bg-gray-50 p-6 rounded-lg">
+          <p class="text-3xl font-bold text-[#029400] mb-2">{stats.established.value}</p>
+          <p class="text-gray-600">{stats.established.title}</p>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg">
+          <p class="text-3xl font-bold text-[#029400] mb-2">{stats.projects_delivered.value}</p>
+          <p class="text-gray-600">{stats.projects_delivered.title}</p>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg">
+          <p class="text-3xl font-bold text-[#029400] mb-2">{stats.support.value}</p>
+          <p class="text-gray-600">{stats.support.title}</p>
+        </div>
+        <div class="bg-gray-50 p-6 rounded-lg">
+          <p class="text-3xl font-bold text-[#029400] mb-2">
+            {stats.grade.value}
+          </p>
+          <p class="text-gray-600">{stats.grade.title}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

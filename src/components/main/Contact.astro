@@ -1,0 +1,129 @@
+---
+import MapPin from '@tabler/icons/outline/map-pin.svg';
+import Phone from '@tabler/icons/outline/phone.svg';
+import Mail from '@tabler/icons/outline/mail.svg';
+import World from '@tabler/icons/outline/world.svg';
+import Printer from '@tabler/icons/outline/printer.svg';
+
+const { motto, title, info } = Astro.props;
+---
+
+<section id="contacts" class="py-24 px-4 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+      
+      <div class="space-y-12 contact-reveal-left">
+        <div class="space-y-6">
+          <img src="/logo.png" alt="NazliPeri Logo" class="w-48 h-auto" />
+          <p class="text-[#029400] font-medium text-xl italic leading-relaxed">
+            "{motto}"
+          </p>
+        </div>
+
+        <div class="space-y-8">
+          <h2 class="text-4xl font-bold text-gray-900 tracking-tight">
+            {title}
+          </h2>
+          
+          <div class="grid gap-8">
+            <div class="flex items-start gap-5 group">
+              <div class="p-3 bg-gray-50 text-[#029400] rounded-xl group-hover:bg-[#029400] group-hover:text-white transition-all duration-300">
+                <MapPin />
+              </div>
+              <div>
+                <p class="text-xs text-gray-400 uppercase font-bold tracking-widest mb-1">{info.address.title}</p>
+                <p class="text-lg text-gray-700 font-medium">{info.address.value}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-5 group">
+              <div class="p-3 bg-gray-50 text-[#029400] rounded-xl group-hover:bg-[#029400] group-hover:text-white transition-all duration-300">
+                <Phone />
+              </div>
+              <div>
+                <p class="text-xs text-gray-400 uppercase font-bold tracking-widest mb-1">{info.phone_number}</p>
+                <a href="tel:+99312212120" class="text-lg text-gray-700 hover:text-[#029400] transition-colors font-medium">+993 12 212120</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-5 group">
+              <div class="p-3 bg-gray-50 text-[#029400] rounded-xl group-hover:bg-[#029400] group-hover:text-white transition-all duration-300">
+                <Printer />
+              </div>
+              <div>
+                <p class="text-xs text-gray-400 uppercase font-bold tracking-widest mb-1">{info.fax}</p>
+                <p class="text-lg text-gray-700 font-medium">+993 12 210407</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-5 group">
+              <div class="p-3 bg-gray-50 text-[#029400] rounded-xl group-hover:bg-[#029400] group-hover:text-white transition-all duration-300">
+                <Mail />
+              </div>
+              <div>
+                <p class="text-xs text-gray-400 uppercase font-bold tracking-widest mb-1">Email</p>
+                <a href="mailto:info@nazliperi.com" class="text-lg text-gray-700 hover:text-[#029400] transition-colors font-medium">info@nazliperi.com</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-5 group">
+              <div class="p-3 bg-gray-50 text-[#029400] rounded-xl group-hover:bg-[#029400] group-hover:text-white transition-all duration-300">
+                <World />
+              </div>
+              <div>
+                <p class="text-xs text-gray-400 uppercase font-bold tracking-widest mb-1">{info.webpage}</p>
+                <a href="https://nazliperi.com" target="_blank" class="text-lg text-gray-700 hover:text-[#029400] transition-colors font-medium">nazliperi.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-reveal-right h-full min-h-[500px]">
+        <div class="relative h-full w-full rounded-3xl overflow-hidden shadow-2xl border-12 border-gray-50"><a href="https://yandex.com/maps/10324/ashgabat/?utm_medium=mapframe&utm_source=maps" style="color:#eee;font-size:12px;position:absolute;top:0px;">Ashgabat</a><a href="https://yandex.com/maps/10324/ashgabat/?from=mapframe&ll=58.367977%2C37.929263&mode=routes&rtext=~37.929263%2C58.367977&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D18998719287&utm_medium=mapframe&utm_source=maps&z=14" style="color:#eee;font-size:12px;position:absolute;top:14px;">Business center: get directions for driving, public transport, or walking — Yandex Maps</a><iframe src="https://yandex.com/map-widget/v1/?from=mapframe&ll=58.367977%2C37.929263&mode=routes&rtext=~37.929263%2C58.367977&rtt=auto&ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D18998719287&z=14" width="100%" height="100%" frameborder="1" allowfullscreen="true" style="position:relative;"></iframe>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-reveal-left {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+  }
+  
+  .contact-reveal-right {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 1s ease-out;
+  }
+
+  .is-visible .contact-reveal-left,
+  .is-visible .contact-reveal-right {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+</style>
+
+<script>
+  function observeContact() {
+    const section = document.querySelector('#contacts');
+    if (!section) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          section.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    observer.observe(section);
+  }
+
+  observeContact();
+  document.addEventListener('astro:after-swap', observeContact);
+</script>

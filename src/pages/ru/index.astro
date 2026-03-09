@@ -1,0 +1,130 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Section from '@/components/main/Section.astro';
+import About from '@/components/main/About.astro';
+import Services from '@/components/main/Services.astro';
+import Projects from '@/components/main/Projects.astro';
+import Partners from '@/components/main/Parnters.astro';
+import Contact from '@/components/main/Contact.astro';
+
+const sectionData = {
+  title: {
+    one: "Ваш надежный партнер в сфере комплексных ИТ-услуг,",
+    two: "сетевой инфраструктуры и цифровой трансформации"
+  },
+  call2Action: "Наши услуги"
+};
+
+const aboutData = {
+  title: "О компании NazliPeri",
+  description1: "Основанная в 2016 году, мы — молодая, но опытная ИТ-команда, специализирующаяся на предоставлении комплексных технологических решений. Наш подход основан на прямых отношениях с клиентами и полном цикле реализации услуг.",
+  description2: "Мы сочетаем технический опыт с глубоким пониманием потребностей бизнеса для предоставления надежных, масштабируемых и инновационных ИТ-решений, способствующих вашему успеху.",
+  stats: {
+      established: {
+        title: "Основано",
+        value: "2016"
+      },
+      projects_delivered: {
+        title: "Реализовано проектов",
+        value: "100+",
+      },
+      support: {
+        title: "Поддержка 24/7",
+        value: "24/7",
+      },
+      grade: {
+        title: "Решения уровня",
+        value: "Enterprise",
+      }
+  }
+};
+
+const servicesData = {
+  title: "Наши услуги",
+  sub_title: "Комплексные ИТ-решения, адаптированные под требования вашего бизнеса",
+  cards: {
+    info_security: {
+      title: "Информационная безопасность",
+      sub: "Комплексные решения для защиты ваших цифровых активов"
+    },
+    netwEq: {
+      title: "Сетевое оборудование",
+      sub: "Сетевая инфраструктура и решения корпоративного уровня"
+    },
+    servMtnc: {
+      title: "Обслуживание серверов",
+      sub: "Профессиональное управление серверами и услуги поддержки"
+    },
+    outsourcing: {
+      title: "ИТ-аутсорсинг",
+      sub: "Полная ИТ-поддержка и управляемые сервисы"
+    },
+    cloud: {
+      title: "Облачные сервисы",
+      sub: "Современная облачная инфраструктура и решения по миграции"
+    },
+    soft_dev: {
+      title: "Разработка ПО",
+      sub: "Индивидуальные программные решения под ваши нужды"
+    }
+  }
+};
+
+const projectsData = {
+  title: "Крупные проекты",
+  sub_title: "Создание критически важной инфраструктуры и внедрение передовых сетевых решений для самых престижных объектов Туркменистана.",
+  olimp: {
+    title: "Олимпийские комплексы",
+    description: "Масштабная сетевая инфраструктура для крупнейших спортивных объектов. Включает высокоскоростные оптоволоконные линии и системы резервного питания."
+  },
+  airport: {
+    title: "Международный аэропорт Ашхабада",
+    description: "Сети телефонии и связи, монтаж внутренних кабельных систем и настройка критически важных серверных помещений."
+  },
+  congress: {
+    title: "Конгресс-центр в Туркменбаши",
+    description: "Сети телефонии и связи, прокладка высокоскоростных внутренних линий для обслуживания международных делегаций."
+  },
+  stadium: {
+    title: "Стадион «Ашхабад»",
+    description: "Сети телефонии и связи, проектирование и монтаж внутренних сетей и инфраструктуры общественного Wi-Fi."
+  },
+  nissa: {
+    title: "Отель «Нисса» в Ашхабаде",
+    description: "Проектирование слаботочных систем, сетей телефонии и связи, а также создание полной цифровой инфраструктуры для обслуживания гостей."
+  }
+};
+
+const partnersData = {
+  title: "Наши партнеры",
+  sub_title: "Сотрудничество с ведущими мировыми поставщиками технологий",
+};
+
+const contactData = {
+  motto: "Ваше удовлетворение — наша мотивация.",
+  title: "Связаться с нами",
+  info: {
+    address: {
+      title: "Адрес",
+      value: "г. Ашхабад, проспект Атамурата Ниязова, здание 174"
+    },
+    phone_number: "Номер телефона",
+    fax: "Факс",
+    webpage: "Веб-страница"
+  }
+}
+---
+
+<Layout>
+  <Section title={sectionData.title} call2Action={sectionData.call2Action}/>
+  <About 
+    title={aboutData.title}
+    description1={aboutData.description1}
+    description2={aboutData.description2}
+    stats={aboutData.stats}
+  />
+  <Services title={servicesData.title} sub_title={servicesData.sub_title} cards={servicesData.cards} />
+  <Projects projects_data={projectsData}/>
+  <Partners partners_data={partnersData}/>
+  <Contact motto={contactData.motto} title={contactData.title} info={contactData.info}/>
+</Layout>

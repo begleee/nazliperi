@@ -1,0 +1,172 @@
+---
+import X from '@tabler/icons/outline/x.svg';
+
+const { projects_data } = Astro.props;
+
+const projects = [
+  { 
+    title: projects_data.olimp.title, 
+    description: projects_data.olimp.description, 
+    imagePath: '/projects/olympic_complex.png' 
+  },
+  { 
+    title: projects_data.airport.title, 
+    description: projects_data.airport.description, 
+    imagePath: '/projects/airport.jpg' 
+  },
+  { 
+    title: projects_data.congress.title, 
+    description: projects_data.congress.description, 
+    imagePath: '/projects/congress_center.jpg'
+  },
+  { 
+    title: projects_data.stadium.title, 
+    description: projects_data.stadium.description, 
+    imagePath: '/projects/ashgabat_stadium.jpg'
+  },
+  { 
+    title: projects_data.nissa.title, 
+    description: projects_data.nissa.description, 
+    imagePath: '/projects/nissa_hotel.jpg'
+  }
+];
+---
+
+<section id="projects" class="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50/50">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-20">
+      <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">{projects_data.title}</h2>
+      <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+        {projects_data.sub_title}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
+      {projects.map((project) => (
+        <button
+          class="project-card group relative text-left overflow-hidden rounded-2xl h-[400px] w-full border-none cursor-pointer shadow-md hover:shadow-2xl transition-all duration-500"
+          data-title={project.title}
+          data-description={project.description}
+        >
+          <div 
+            class="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-110"
+            style={{ backgroundImage: `url('${project.imagePath}')` }}
+          ></div>
+          
+          <div class="absolute inset-0 bg-linear-to-t from-gray-900 via-gray-900/40 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-500"></div>
+          
+          <div class="absolute inset-0 bg-linear-to-br from-teal-600/40 to-[#029400]/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+          <div class="relative z-10 h-full p-8 flex flex-col justify-end">
+             <div class="transform transition-transform duration-500 group-hover:-translate-y-2">
+               <h3 class="text-2xl lg:text-3xl font-bold text-white leading-tight mb-2">
+                 {project.title}
+               </h3>
+               <div class="flex items-center text-teal-300 font-medium opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
+                 <span>View Details</span>
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                 </svg>
+               </div>
+             </div>
+          </div>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <dialog id="project-modal" class="p-0 rounded-3xl shadow-2xl backdrop:backdrop-blur-md max-w-2xl w-[90%] md:w-full overflow-hidden border-none outline-none">
+    <div class="bg-white relative">
+      <button id="close-x" class="absolute top-6 right-6 z-20 p-2 bg-gray-100 rounded-full text-gray-500 hover:text-teal-600 hover:bg-teal-50 transition-all">
+        <X class="w-6 h-6" />
+      </button>
+      
+      <div class="p-8 md:p-12">
+        <h3 id="modal-title" class="text-3xl md:text-4xl font-black text-gray-900 mb-6 leading-tight"></h3>
+        <p id="modal-description" class="text-gray-600 leading-relaxed text-lg md:text-xl mb-10 font-light"></p>
+        
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button id="close-btn" class="flex-1 py-4 bg-gray-900 text-white font-bold rounded-2xl hover:bg-gray-800 transition-all active:scale-95">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  dialog {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) allow-discrete;
+  }
+
+  dialog[open] {
+    margin: auto;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  dialog::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+    opacity: 0;
+    transition: opacity 0.4s allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  dialog::-webkit-scrollbar {
+    width: 8px;
+  }
+  dialog::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+  }
+</style>
+
+<script>
+  function initProjectModal() {
+    const modal = document.getElementById('project-modal') as HTMLDialogElement;
+    const cards = document.querySelectorAll('.project-card');
+    const closeElements = [
+      document.getElementById('close-x'), 
+      document.getElementById('close-btn'),
+      document.querySelector('a[href="#contact"]')
+    ];
+    
+    const titleEl = document.getElementById('modal-title');
+    const descEl = document.getElementById('modal-description');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const title = card.getAttribute('data-title');
+        const desc = card.getAttribute('data-description');
+
+        if (titleEl && descEl) {
+          titleEl.textContent = title;
+          descEl.textContent = desc;
+        }
+
+        modal.showModal();
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    const closeModal = () => {
+      modal.close();
+      document.body.style.overflow = 'auto';
+    };
+
+    closeElements.forEach(el => el?.addEventListener('click', closeModal));
+
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+  }
+
+  initProjectModal();
+  document.addEventListener('astro:after-swap', initProjectModal);
+</script>

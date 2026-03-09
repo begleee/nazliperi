@@ -1,0 +1,66 @@
+---
+import ArrowRight from '@tabler/icons/outline/arrow-right.svg'
+
+const {title, call2Action} = Astro.props;
+---
+
+<section class="min-h-[90vh] flex items-center pt-32 pb-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+  <div class="max-w-7xl mx-auto w-full">
+    <div class="text-left">
+      <h1 class="text-xl sm:text-2xl text-black mb-10 hero-reveal-text translate-y-4 opacity-0 transition-all duration-700 ease-out delay-500">
+        {title.one} <br> {title.two}
+      </h1>
+
+      <div class="hero-reveal-btn translate-y-4 opacity-0 transition-all duration-700 ease-out delay-700">
+        <button
+          id="explore-btn"
+          class="inline-flex items-center px-8 py-4 bg-[#029400] text-white font-semibold rounded-xl hover:bg-[#03ab00] hover:-translate-y-1 transition-all shadow-xl active:scale-95"
+        >
+          {call2Action}
+          <ArrowRight class="ml-2 h-5 w-5 animate-pulse" />
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function triggerHeroAnimation() {
+    const reveals = document.querySelectorAll('.hero-reveal span, .hero-reveal-text, .hero-reveal-btn');
+    
+    setTimeout(() => {
+      reveals.forEach(el => {
+        el.classList.remove('opacity-0', 'translate-y-8', 'translate-y-4');
+      });
+    }, 100);
+  }
+
+  triggerHeroAnimation();
+
+  const button = document.getElementById('explore-btn');
+  button?.addEventListener('click', () => {
+    const servicesSection = document.getElementById('services');
+    servicesSection?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.addEventListener('astro:after-swap', triggerHeroAnimation);
+</script>
+
+<style>
+  section {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2)), url('/bg.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+
+  @keyframes pulse-horizontal {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+  }
+  
+  #explore-btn:hover svg {
+    animation: pulse-horizontal 1s infinite;
+  }
+</style>
