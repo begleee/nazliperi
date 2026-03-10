@@ -11,13 +11,12 @@ const labels = { tm: 'TM', en: 'EN', ru: 'RU' };
 const cleanPath = pathname.replace(/^\/(en|ru)\/?/, '') || '/';
 ---
 
-<div class="relative inline-block text-left lang-dropdown">
+<div class="relative inline-block text-left lang-container">
   <button
     type="button"
-    class="flex items-center gap-2 px-3 py-2 rounded-md border border-muted-foreground/30 hover:bg-muted transition-colors"
+    class="hidden md:flex lg:flex items-center gap-2 px-3 py-2 rounded-md border border-muted-foreground/30 hover:bg-muted transition-colors"
     id="lang-menu-button"
     aria-expanded="false"
-    aria-haspopup="true"
   >
     <World class="size-6" />
     <span class="text-sm font-medium uppercase">{currentLang}</span>
@@ -25,18 +24,18 @@ const cleanPath = pathname.replace(/^\/(en|ru)\/?/, '') || '/';
   </button>
 
   <div
-    class="absolute right-0 z-50 mt-2 w-28 origin-top-right rounded-md border bg-background shadow-lg hidden opacity-0 transition-all duration-200 scale-95"
+    class="md:absolute md:right-0 md:z-50 md:mt-2 md:w-28 md:rounded-md md:border md:bg-background md:shadow-lg md:hidden md:opacity-0 md:transition-all md:duration-200 md:scale-95"
     id="lang-menu-items"
-    role="menu"
   >
-    <div class="py-1" role="none">
+    <div class="flex flex-row md:flex-col gap-2 md:gap-0 py-1">
       {Object.entries(labels).map(([code, label]) => (
         <a
           href={getRelativeLocaleUrl(code, cleanPath)}
-          class={`block px-4 py-2 text-sm transition-colors hover:bg-muted ${
-            currentLang === code ? "font-bold text-success" : "text-foreground"
+          class={`px-3 py-2 text-sm rounded-md transition-colors md:block md:px-4 md:rounded-none ${
+            currentLang === code 
+              ? "font-bold text-success bg-success/10" 
+              : "text-foreground hover:bg-muted"
           }`}
-          role="menuitem"
         >
           {label}
         </a>
@@ -46,24 +45,24 @@ const cleanPath = pathname.replace(/^\/(en|ru)\/?/, '') || '/';
 </div>
 
 <script>
-  function initLangDropdown() {
+  function initLang() {
     const btn = document.getElementById('lang-menu-button');
     const menu = document.getElementById('lang-menu-items');
     const chevron = document.getElementById('chevron');
 
-    if (!btn || !menu) return;
+    // Only run dropdown logic if we are on desktop (where the button is visible)
+    if (!btn || !menu || window.innerWidth < 768) return;
 
     const toggleMenu = (show: boolean) => {
       btn.setAttribute('aria-expanded', show.toString());
       if (show) {
-        menu.classList.remove('hidden');
-        // Small delay for transition
-        setTimeout(() => menu.classList.remove('opacity-0', 'scale-95'), 10);
+        menu.classList.remove('md:hidden');
+        setTimeout(() => menu.classList.remove('md:opacity-0', 'md:scale-95'), 10);
         chevron?.classList.add('rotate-180');
       } else {
-        menu.classList.add('opacity-0', 'scale-95');
+        menu.classList.add('md:opacity-0', 'md:scale-95');
         chevron?.classList.remove('rotate-180');
-        setTimeout(() => menu.classList.add('hidden'), 200);
+        setTimeout(() => menu.classList.add('md:hidden'), 200);
       }
     };
 
@@ -75,13 +74,15 @@ const cleanPath = pathname.replace(/^\/(en|ru)\/?/, '') || '/';
 
     document.addEventListener('click', () => toggleMenu(false));
   }
-  
-  initLangDropdown();
-  document.addEventListener('astro:after-swap', initLangDropdown);
+
+  initLang();
+  document.addEventListener('astro:after-swap', initLang);
 </script>
 
 <style>
-  #lang-menu-items {
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  @media (min-width: 768px) {
+    #lang-menu-items {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
   }
 </style>
