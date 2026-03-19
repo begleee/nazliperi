@@ -8,7 +8,11 @@ const { pathname } = Astro.url;
 
 const labels = { tm: 'TM', en: 'EN', ru: 'RU' };
 
-const cleanPath = pathname.replace(/^\/(en|ru)\/?/, '') || '/';
+const base = import.meta.env.BASE_URL.endsWith('/') 
+  ? import.meta.env.BASE_URL 
+  : `${import.meta.env.BASE_URL}/`;
+let relativePath = pathname.replace(base, "");
+const cleanPath = relativePath.replace(/^(en|ru|tm)\//, "").replace(/^(en|ru|tm)$/, "");
 ---
 
 <div class="relative inline-block text-left lang-container">
@@ -28,7 +32,8 @@ const cleanPath = pathname.replace(/^\/(en|ru)\/?/, '') || '/';
     id="lang-menu-items"
   >
     <div class="flex flex-row md:flex-col gap-2 md:gap-0 py-1">
-      {Object.entries(labels).map(([code, label]) => (
+      {Object.entries(labels).map(([code, label]) => {
+        return (
         <a
           href={getRelativeLocaleUrl(code, cleanPath)}
           class={`px-3 py-2 text-sm rounded-md transition-colors md:block md:px-4 md:rounded-none ${
@@ -39,7 +44,8 @@ const cleanPath = pathname.replace(/^\/(en|ru)\/?/, '') || '/';
         >
           {label}
         </a>
-      ))}
+        )
+      })}
     </div>
   </div>
 </div>

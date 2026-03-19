@@ -2,32 +2,32 @@
 import X from '@tabler/icons/outline/x.svg';
 
 const { projects_data } = Astro.props;
-
+const base = import.meta.env.BASE_URL;
 const projects = [
   { 
     title: projects_data.olimp.title, 
     description: projects_data.olimp.description, 
-    imagePath: '/projects/olympic_complex.png' 
+    imagePath: base+'/projects/olympic_complex.png' 
   },
   { 
     title: projects_data.airport.title, 
     description: projects_data.airport.description, 
-    imagePath: '/projects/airport.jpg' 
+    imagePath: base+'/projects/airport.jpg' 
   },
   { 
     title: projects_data.congress.title, 
     description: projects_data.congress.description, 
-    imagePath: '/projects/congress_center.jpg'
+    imagePath: base+'/projects/congress_center.jpg'
   },
   { 
     title: projects_data.stadium.title, 
     description: projects_data.stadium.description, 
-    imagePath: '/projects/ashgabat_stadium.jpg'
+    imagePath: base+'/projects/ashgabat_stadium.jpg'
   },
   { 
     title: projects_data.nissa.title, 
     description: projects_data.nissa.description, 
-    imagePath: '/projects/nissa_hotel.jpg'
+    imagePath: base+'/projects/nissa_hotel.jpg'
   }
 ];
 ---

@@ -1,0 +1,130 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Section from '@/components/main/Section.astro';
+import About from '@/components/main/About.astro';
+import Services from '@/components/main/Services.astro';
+import Projects from '@/components/main/Projects.astro';
+import Partners from '@/components/main/Parnters.astro';
+import Contact from '@/components/main/Contact.astro';
+
+const sectionData = {
+  title: {
+    one: "Hemmetaraplaýyn IT hyzmatlary, ulgam düzümi",
+    two: "we sanly transformasyýa boýunça ygtybarly hyzmatdaşyňyz"
+  },
+  call2Action: "Hyzmatlarymyz bilen tanyşyň"
+};
+
+const aboutData = {
+  title: "NazliPeri barada",
+  description1: "2016-njy ýylda esaslandyrylan biz, hemmetaraplaýyn tehnologiýa çözgütlerini hödürlemäge wepaly, ýaş ýöne tejribeli IT toparydyrys. Biziň çemeleşmämiz göni müşderi gatnaşyklaryna we hyzmaty doly bermäge gönükdirilendir.",
+  description2: "Siziň üstünligiňiz üçin ygtybarly, giňeldilip bilinýän we innowasion IT çözgütlerini üpjün etmek maksady bilen tehniki tejribäni we biznes zerurlyklaryny çuňňur düşünmegi birleşdirýäris.",
+  stats: {
+      established: {
+        title: "Esaslandyryldy",
+        value: "2016"
+      },
+      projects_delivered: {
+        title: "Amala aşyrylan taslamalar",
+        value: "100+",
+      },
+      support: {
+        title: "24/7 goldaw elýeterli",
+        value: "24/7",
+      },
+      grade: {
+        title: "Kärhana derejesindäki çözgütler",
+        value: "Kärhana",
+      }
+  }
+};
+
+const servicesData = {
+  title: "Hyzmatlarymyz",
+  sub_title: "Siziň biznes zerurlyklaryňyzy kanagatlandyrmak üçin niýetlenen hemmetaraplaýyn IT çözgütleri",
+  cards: {
+    info_security: {
+      title: "Maglumat howpsuzlygy",
+      sub: "Sanly maddy däl gymmatlyklaryňyzy goramak üçin toplumlaýyn howpsuzlyk çözgütleri"
+    },
+    netwEq: {
+      title: "Ulgam enjamlary",
+      sub: "Kärhana derejesindäki ulgam düzümi we çözgütleri"
+    },
+    servMtnc: {
+      title: "Serwer hyzmaty",
+      sub: "Professional serwer dolandyryşy we goldaw hyzmatlary"
+    },
+    outsourcing: {
+      title: "IT autsorsing",
+      sub: "Doly IT goldawy we dolandyrylýan hyzmatlar"
+    },
+    cloud: {
+      title: "Bulut hyzmatlary",
+      sub: "Zebany bulut düzümi we göçüriş çözgütleri"
+    },
+    soft_dev: {
+      title: "Programma üpjünçiligini işläp düzmek",
+      sub: "Siziň zerurlyklaryňyza görä taýýarlanan ýörite programma çözgütleri"
+    }
+  }
+};
+
+const projectsData = {
+  title: "Esasy taslamalar",
+  sub_title: "Türkmenistanyň iň abraýly desgalary üçin möhüm infrastruktura we ösen ulgam taslamalaryny durmuşa geçirmek.",
+  olimp: {
+    title: "Olimpiýa şäherçesi",
+    description: "Esasy sport desgalary üçin giň gerimli ulgam düzümi. Ýokary kuwwatly süýümli-optiki ulgamlary we ätiýaçlyk güýç ulgamlaryny öz içine alýar."
+  },
+  airport: {
+    title: "Aşgabat halkara howa menzili",
+    description: "Telefoniýa we aragatnaşyk ulgamlary, içerki kabel gurnamalary we möhüm serwer otaglarynyň gurluşygy."
+  },
+  congress: {
+    title: "Türkmenbaşy Kongres merkezi",
+    description: "Telefoniýa we aragatnaşyk ulgamlary, halkara wekilleri üçin ýokary tizlikli içerki simleri gurnamak hyzmatlary."
+  },
+  stadium: {
+    title: "Aşgabat stadiony",
+    description: "Telefoniýa we aragatnaşyk ulgamlary, içerki simleriň we köpçülikleýin Wi-Fi düzüminiň taslamasy we gurnalmagy."
+  },
+  nissa: {
+    title: "Aşgabatdaky «Nusaý» myhmanhanasy",
+    description: "Pes tokly ulgamlaryň taslamasy, telefoniýa we aragatnaşyk torlary, myhmanlar üçin doly sanly düzüm hyzmatlary."
+  }
+};
+
+const partnersData = {
+  title: "Hyzmatdaşlarymyz",
+  sub_title: "Tehnologiýa pudagyndaky öňdebaryjy üpjünçiler bilen hyzmatdaşlyk etmek"
+};
+
+const contactData = {
+  motto: "Siziň kanagatlanmagyňyz biziň höwesimizdir.",
+  title: "Habarlaşmak",
+  info: {
+    address: {
+      title: "Salgymyz",
+      value: "Aşgabat ş., Atamyrat Nyýazow şaýoly, 174-nji jaý"
+    },
+    phone_number: "Telefon belgimiz",
+    fax: "Faks",
+    webpage: "Web-sahypamyz"
+  }
+}
+---
+
+<Layout>
+  <Section title={sectionData.title} call2Action={sectionData.call2Action}/>
+  <About 
+    title={aboutData.title}
+    description1={aboutData.description1}
+    description2={aboutData.description2}
+    stats={aboutData.stats}
+  />
+	<Services title={servicesData.title} sub_titel={servicesData.sub_title} cards={servicesData.cards}/>
+  <Projects projects_data={projectsData}/>
+  <Partners partners_data={partnersData}/>
+  <Contact motto={contactData.motto} title={contactData.title} info={contactData.info}/>
+</Layout>

@@ -12,7 +12,7 @@ export default defineConfig({
     defaultLocale: 'tm',
     locales: ['tm', 'en', 'ru'],
     routing: {
-      prefixDefaultLocale: false,
+      prefixDefaultLocale: true, 
     }
   },
 	vite: {

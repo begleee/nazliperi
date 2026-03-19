@@ -6,6 +6,7 @@ import World from '@tabler/icons/outline/world.svg';
 import Printer from '@tabler/icons/outline/printer.svg';
 
 const { motto, title, info } = Astro.props;
+const base = import.meta.env.BASE_URL;
 ---
 
 <section id="contacts" class="py-24 px-4 bg-white overflow-hidden">
@@ -14,7 +15,7 @@ const { motto, title, info } = Astro.props;
       
       <div class="space-y-12 contact-reveal-left">
         <div class="space-y-6">
-          <img src="/logo.png" alt="NazliPeri Logo" class="w-48 h-auto" />
+          <img src={base+"/logo.png"} alt="NazliPeri Logo" class="w-48 h-auto" />
           <p class="text-[#029400] font-medium text-xl italic leading-relaxed">
             "{motto}"
           </p>

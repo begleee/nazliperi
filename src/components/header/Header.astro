@@ -17,12 +17,13 @@ const navItems = [
   { label: navTranslations['projects'], slug: 'projects' },
   { label: navTranslations['contacts'], slug: 'contacts' },
 ];
+const base = import.meta.env.BASE_URL;
 ---
 
 <header class="fixed top-0 left-0 w-full h-20 bg-[#ffffff59] backdrop-blur-xs border-b border-gray-200 z-100 flex items-center">
   <div class="max-w-7xl mx-auto px-4 w-full flex justify-between items-center">
     <a href="/" class="relative z-120">
-      <img width="65" src="/logo.png" alt="Logo" class="md:w-[75px]" />
+      <img width="65" src={base+"/logo.png"} alt="Logo" class="md:w-[75px]" />
     </a>
 
     <div class="hidden md:flex items-center gap-8">
